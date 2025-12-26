@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin | Leave Requests</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f1f1f1;
+        }
+
+        a.btn {
+            padding: 6px 12px;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            margin: 2px;
+            display: inline-block;
+        }
+
+        .approve {
+            background: #27ae60;
+        }
+
+        .reject {
+            background: #c0392b;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back a {
+            text-decoration: none;
+            color: #667eea;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>Admin - Leave Requests</h2>
+</div>
+
+<div class="container">
+
+{% if leaves %}
+<table>
+    <tr>
+        <th>Employee Name</th>
+        <th>From Date</th>
+        <th>To Date</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for row in leaves %}
+    <tr>
+        <td>{{ row["name"] }}</td>
+        <td>{{ row["from_date"] }}</td>
+        <td>{{ row["to_date"] }}</td>
+        <td>{{ row["reason"] }}</td>
+        <td style="color:
+            {% if row['status'] == 'Approved' %}green
+            {% elif row['status'] == 'Rejected' %}red
+            {% else %}orange{% endif %};">
+            {{ row["status"] }}
+        </td>
+        <td>
+            {% if row["status"] == "Pending" %}
+                <a href="/admin/approve-leave/{{ row['id'] }}" class="btn approve">Approve</a>
+                <a href="/admin/reject-leave/{{ row['id'] }}" class="btn reject">Reject</a>
+            {% else %}
+                -
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p style="text-align:center;">No leave requests found</p>
+{% endif %}
+
+<div class="back">
+    <a href="/admin-dashboard">← Back to Admin Dashboard</a>
+</div>
+
+</div>
+
+</body>
+</html>

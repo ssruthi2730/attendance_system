@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin | Attendance Records</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #185a9d;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f1f1f1;
+        }
+
+        .present {
+            color: green;
+            font-weight: bold;
+        }
+
+        .absent {
+            color: red;
+            font-weight: bold;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back a {
+            text-decoration: none;
+            color: #185a9d;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>Admin - Attendance Records</h2>
+</div>
+
+<div class="container">
+
+{% if records %}
+<table>
+    <tr>
+        <th>Employee Name</th>
+        <th>Date</th>
+        <th>Status</th>
+    </tr>
+
+    {% for row in records %}
+    <tr>
+        <td>{{ row["name"] }}</td>
+        <td>{{ row["date"] }}</td>
+        <td class="{% if row['status'] == 'Present' %}present{% else %}absent{% endif %}">
+            {{ row["status"] }}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p style="text-align:center;">No attendance records found</p>
+{% endif %}
+
+<div class="back">
+    <a href="/admin-dashboard">← Back to Admin Dashboard</a>
+</div>
+
+</div>
+
+</body>
+</html>
